@@ -1,0 +1,103 @@
+@import url('https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Special+Elite&family=Anton&family=Rye&family=Oswald:wght@400;600;700&display=swap');
+
+@import "tailwindcss";
+
+:root {
+  --cream: #EDE0C8;
+  --dark: #1C1108;
+  --red: #B83020;
+  --olive: #3D5A1E;
+  --gold: #C8920A;
+  --tan: #9C7A4A;
+  --paper: #D9C9A8;
+  --ink: #2A1A08;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--cream);
+  color: var(--dark);
+  font-family: 'Special Elite', serif;
+  overflow-x: hidden;
+}
+
+/* ─── MARQUEE ─── */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 20s linear infinite;
+}
+
+@keyframes marquee-scroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ─── WANTED POSTER ─── */
+.wanted-poster {
+  background: var(--paper);
+  position: relative;
+  overflow: hidden;
+}
+
+.wanted-poster::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(139,90,43,0.15) 0%, transparent 60%),
+    radial-gradient(ellipse at 80% 80%, rgba(139,90,43,0.12) 0%, transparent 50%),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.015) 2px,
+      rgba(0,0,0,0.015) 4px
+    );
+  pointer-events: none;
+  z-index: 1;
+}
+
+.wanted-poster > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* ─── TEXTURE OVERLAY ─── */
+.texture-bg {
+  background-image:
+    radial-gradient(circle at 1px 1px, rgba(0,0,0,0.06) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* ─── STAMP ─── */
+.stamp-wanted {
+  font-family: 'Anton', sans-serif;
+  letter-spacing: 0.15em;
+  color: var(--red);
+  border: 5px solid var(--red);
+  display: inline-block;
+  padding: 4px 16px;
+  transform: rotate(-3deg);
+  opacity: 0.92;
+  text-shadow: 2px 2px 0 rgba(184,48,32,0.3);
+  filter: drop-shadow(0 0 1px rgba(184,48,32,0.4));
+}
+
+/* ─── DECORATIVE BORDER ─── */
+.deco-border {
+  border: 3px double var(--ink);
+  box-shadow: inset 0 0 0 6px var(--paper), inset 0 0 0 9px var(--ink);
+}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--dark); }
+::-webkit-scrollbar-thumb { background: var(--red); border-radius: 4px; }
